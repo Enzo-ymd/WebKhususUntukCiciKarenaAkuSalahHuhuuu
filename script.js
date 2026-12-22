@@ -49,6 +49,7 @@
   };
 
   if (audio && playPauseBtn) {
+    audio.volume = 0.15; // nilai 0.0 (mute) sampai 1.0 (maksimal)
     audio.addEventListener("loadedmetadata", () => {
       playerTime.textContent = `0:00 / ${formatTime(audio.duration)}`;
     });
