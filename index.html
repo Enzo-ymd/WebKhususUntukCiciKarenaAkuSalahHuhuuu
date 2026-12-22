@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F8F4EC" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Aku beneran gatau harus apa jadi aku bikin ini</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F6F0E5'/%3E%3Cpath d='M32 14L17 38h30L32 14z' fill='%23FFFDF8' stroke='%233F6E82' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M8 35l24 12 24-12-8 14H16L8 35z' fill='%23E0ECEF' stroke='%233F6E82' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--bottom" aria-hidden="true"></div>
+
+  <main class="page">
+    <!-- 1. BAGIAN HERO (PEMBUKA) -->
+    <section class="hero section reveal" id="hero">
+      <div class="hero__illustration" aria-hidden="true">
+        <img
+          src="assets/kucing-perahu.png"
+          alt=""
+          class="hero__img"
+          loading="eager"
+          onerror="this.parentElement.classList.add('is-fallback');"
+        />
+        <svg class="hero__boat-svg" viewBox="0 0 120 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 42L60 12L102 42H18Z" fill="#FFFDF9" stroke="#6F8773" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M60 12V42" stroke="#9DB2A0" stroke-width="1.6" stroke-dasharray="3 3"/>
+          <path d="M10 42H110L95 60H25L10 42Z" fill="#E5ECE4" stroke="#6F8773" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M22 65C32 62 42 68 52 65C62 62 72 68 82 65C90 62.6 96 65.5 101 64.5" stroke="#B6C6B8" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <span class="pill-label">Untuk Ciciiii</span>
+
+      <h1 class="hero__title">
+        Aku cuma pengen ngomong pelan-pelan tanpa ganggu kamu. Dibaca pas udah senggang aja yah.
+      </h1>
+
+      <div class="hero__actions">
+        <a href="#musik" class="btn btn--primary" id="startReadingBtn">
+          Baca pelan-pelan
+          <span class="btn__arrow" aria-hidden="true">&#8595;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. PEMUTAR MUSIK (PERAHU KERTAS) -->
+    <section class="section reveal" id="musik">
+      <div class="card music-card">
+        <div class="music-card__header">
+          <span class="eyebrow">Kalau mau sambil dengerin lagu</span>
+          <h2 class="music-card__title">Perahu Kertas</h2>
+          <p class="music-card__note">
+            Aku inget kamu lumayan suka lagu ini karena liriknya, siapa tau bisa bikin agak lebih tenang yah.
+          </p>
+        </div>
+
+        <div class="player">
+          <div class="disc" id="disc" aria-hidden="true">
+            <div class="disc__groove"></div>
+            <div class="disc__label"></div>
+          </div>
+
+          <div class="player__controls">
+            <div class="player__top-row">
+              <button type="button" class="btn btn--sage" id="playPauseBtn" aria-pressed="false">
+                <span class="play-icon" id="playIcon" aria-hidden="true">&#9654;</span>
+                <span id="playBtnText">Putar</span>
+              </button>
+              <span class="player__time" id="playerTime">0:00 / 0:00</span>
+            </div>
+
+            <div class="progress-wrap">
+              <input
+                type="range"
+                id="progressBar"
+                class="progress-bar"
+                min="0"
+                max="100"
+                value="0"
+                step="0.1"
+                aria-label="Posisi lagu"
+              />
+            </div>
+          </div>
+        </div>
+
+        <p class="player__status" id="audioStatus" role="status" aria-live="polite"></p>
+        <audio id="bgAudio" preload="metadata" loop src="assets/lagu.mp3"></audio>
+      </div>
+    </section>
+
+    <!-- 3. AMPLOP & ISI SURAT -->
+    <section class="section reveal" id="surat">
+      <p class="section-intro">
+        Aku mau nyampein hal yang harus ku selesaikan dengan bener.
+      </p>
+
+      <div class="envelope-stage">
+        <button
+          type="button"
+          class="envelope"
+          id="envelopeBtn"
+          aria-expanded="false"
+          aria-controls="letterPaper"
+        >
+          <span class="envelope__back" aria-hidden="true"></span>
+          <span class="envelope__sheet" aria-hidden="true">
+            <span class="envelope__sheet-line"></span>
+            <span class="envelope__sheet-line envelope__sheet-line--short"></span>
+            <span class="envelope__sheet-line"></span>
+          </span>
+          <span class="envelope__left" aria-hidden="true"></span>
+          <span class="envelope__right" aria-hidden="true"></span>
+          <span class="envelope__bottom" aria-hidden="true"></span>
+          <span class="envelope__flap" aria-hidden="true"></span>
+
+          <span class="envelope__front-content">
+            <span class="envelope__seal" aria-hidden="true">D</span>
+            <span class="envelope__to">Untuk Ciciiii</span>
+            <span class="envelope__hint" id="envelopeHint">Ketuk amplopnya buat buka</span>
+          </span>
+        </button>
+
+        <article class="letter-paper" id="letterPaper" aria-hidden="true">
+          <div class="letter-paper__inner">
+            <div class="letter-paper__deco" aria-hidden="true">
+              <img
+                src="assets/kucing-maaf.png"
+                alt=""
+                onerror="this.parentElement.style.display='none';"
+              />
+            </div>
+
+            <div class="letter-body">
+              <p class="letter-greeting">Ciii,</p>
+
+              <p>
+                Aku sebelumnya mikir dulu mau bikin ini atau ngga takutnya malah ganggu kamu. Tapi aku masih ngerasa salah banget kalau aku cuma diem aja abis kejadian di vc kemarin.
+              </p>
+
+              <p>
+                Omongan aku kemarin itu beneran ngelantur, (mungkin bisa dibilang lagi hilang otaknya). Cara aku ngomong bikin kamu ngerasa kayak aku nganggep kamu gampangan. Kalau dipikir lagi, jelas banget kenapa kamu tersinggung. Nggak ada perempuan yang mau dinilai kayak gitu emang. Apa lagi kalimat itu keluar dari mulutku sendiri.
+              </p>
+
+              <p>
+                Aku minta maaf ya Cici. Ini salahku banget yang nggak mikir dulu sebelum ngomong. Aslinya aku nggak pernah mikir kamu kayak gitu, beneran deh. Tapi aku juga sadar, percuma aja kan aku bilang nggak ada niat, soalnya yang kamu denger kemarin tetep aja bikin kamu sakit hati kann huhuuu.
+              </p>
+
+              <p>
+                Aku nggak minta kamu langsung maafin aku hari ini. Kalau sekarang kamu masih kesel, masih males ngobrol, ato belum pengen bales dulu, gapapaa bangett kok. Aku cuma pengen kamu tau kalau aku beneran nyesel dan serius minta maaf. Aku beneran nggak nganggep remeh kesalahan aku kemarin. 
+              </p>
+
+              <p>Sekali lagi maaf ya Ci.</p>
+
+              <p class="letter-sign">Dzakyyy.</p>
+            </div>
+
+            <button type="button" class="text-link letter-close-btn" id="closeLetterBtn">
+              Lipat lagi amplopnya
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. FOTO & CAPTION INTERAKTIF -->
+    <section class="section reveal" id="foto">
+      <h2 class="section-heading section-heading--center">
+        Gatau kenapa, pengen masukin foto ini aja hehe
+      </h2>
+
+      <div class="polaroid-wrap">
+        <button
+          type="button"
+          class="polaroid"
+          id="photoCardBtn"
+          aria-label="Ketuk foto untuk ganti tulisan kecil"
+        >
+          <span class="polaroid__tape" aria-hidden="true"></span>
+          <span class="polaroid__frame">
+            <img
+              src="assets/foto-berdua.jpg"
+              alt="Foto kenangan"
+              class="polaroid__img"
+              loading="lazy"
+              onerror="this.parentElement.classList.add('is-fallback');"
+            />
+            <span class="polaroid__fallback" aria-hidden="true">
+              <span class="polaroid__fallback-icon">&#128247;</span>
+              <span class="polaroid__fallback-text">Taruh fotomu di<br /><code>assets/foto-berdua.jpg</code></span>
+            </span>
+          </span>
+
+          <span class="polaroid__caption" id="photoCaption"></span>
+
+          <span class="polaroid__meta">
+            <span class="polaroid__dots" aria-hidden="true">
+              <span class="dot is-active"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </span>
+            <span class="polaroid__tap-hint"></span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. VOUCHER TEBUS SALAH -->
+    <section class="section reveal" id="voucher">
+      <div class="voucher-head">
+        <div class="voucher-head__deco" aria-hidden="true">
+          <img
+            src="assets/kucing-kelinci-ceria.png"
+            alt=""
+            onerror="this.parentElement.style.display='none';"
+          />
+        </div>
+        <h2 class="section-heading">
+          Voucher eksklusif dari aku, kapan-kapan kalau kamu mau.
+        </h2>
+        <p class="section-sub">
+          Ini nggak bikin salahku langsung ilang kok. Cuman ada hal kecil aja yang pengen aku lakuin pas kamu udah agak enakan nanti. Nggak diambil sekarang juga gapapa.
+        </p>
+      </div>
+
+      <div class="voucher-list" id="voucherList">
+        <article class="voucher" data-voucher-id="bingxue" data-voucher-title="Bingxue atau kopi">
+          <div class="voucher__stub" aria-hidden="true">
+            <span class="voucher__num">01</span>
+          </div>
+          <div class="voucher__body">
+            <h3 class="voucher__title">Bingxue atau kopi</h3>
+            <p class="voucher__desc">
+              Terserah mau yang mana, pilih sendiri. nanti aku yang bayar.
+            </p>
+            <button type="button" class="btn-ticket" aria-pressed="false">
+              Simpan yang ini
+            </button>
+          </div>
+        </article>
+
+        <article class="voucher" data-voucher-id="crc" data-voucher-title="Nyore di CRC">
+          <div class="voucher__stub" aria-hidden="true">
+            <span class="voucher__num">02</span>
+          </div>
+          <div class="voucher__body">
+            <h3 class="voucher__title">Nyore di CRC</h3>
+            <p class="voucher__desc">
+              Aku tau mungkin aku agak pede bgt bisa bawa kamu untuk duduk di danau deket CRC, tapi kalau kamu mau maafin aku dan sudah mendingan, kamu bilang aja yach. Nanti kita duduk sambil dengerin kamu cerita kaya biasanya.
+            </p>
+            <button type="button" class="btn-ticket" aria-pressed="false">
+              Simpan yang ini
+            </button>
+          </div>
+        </article>
+
+        <article class="voucher" data-voucher-id="mang-one" data-voucher-title="Nemenin kamu makan di Mang One">
+          <div class="voucher__stub" aria-hidden="true">
+            <span class="voucher__num">03</span>
+          </div>
+          <div class="voucher__body">
+            <h3 class="voucher__title">Nemenin kamu makan di mang one</h3>
+            <p class="voucher__desc">
+              Aku inget kalo gasalah kamu juga suka makan di mang one ga sihhh? Atau aku yang lupa yach? Kalau salah, kamu bilang aja mw dimana yach. Dan tentu tetep aku yg bayarin.
+            </p>
+            <button type="button" class="btn-ticket" aria-pressed="false">
+              Simpan yang ini
+            </button>
+          </div>
+        </article>
+
+        <article class="voucher" data-voucher-id="cubit" data-voucher-title="Nemenin kamu makan di Mang One">
+          <div class="voucher__stub" aria-hidden="true">
+            <span class="voucher__num">04</span>
+          </div>
+          <div class="voucher__body">
+            <h3 class="voucher__title">Cubit aku sepuasnya</h3>
+            <p class="voucher__desc">
+              Karena aku sudah salah sama kamu, kamu boleh cubit pipiku yg imut ini biar merah. Biar aku tambah nyesel karena udah bilang gitu ke kamuu.
+            </p>
+            <button type="button" class="btn-ticket" aria-pressed="false">
+              Simpan yang ini
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div class="voucher-footer">
+        <p class="voucher-note">
+          Pilihan kamu cuma kesimpen di HP kamu sendiri. Nanti kalau udah mau nagih, tinggal disalin aja.
+        </p>
+
+        <button type="button" class="btn btn--secondary" id="copyVouchersBtn">
+          Salin pilihanku
+          <span class="saved-count" id="savedCount" hidden>0</span>
+        </button>
+
+        <p class="copy-toast" id="copyToast" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- 6. PENUTUP & TOMBOL WHATSAPP -->
+    <section class="section reveal" id="penutup">
+      <div class="card closing-card">
+        <span class="eyebrow">Udah sampai bawah inih</span>
+        <p class="closing-card__text">
+          Makasih yach udah mau baca sampai sini. Kamu nggak perlu langsung bales sekarang. Kalau memang masih butuh waktu sendiri, yaudah gapapa kok. Aku tetep ada kalau nanti kamu udah mau ngomong.
+        </p>
+
+        <div class="closing-card__actions">
+          <a
+            href="https://wa.me/6285355715594"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--primary"
+          >
+            Ngobrol di WhatsApp
+          </a>
+          <button type="button" class="btn btn--ghost" id="needSpaceBtn" aria-expanded="false">
+            Masih mau diem dulu
+          </button>
+        </div>
+
+        <p class="space-reply" id="spaceReply" hidden>
+          Iyaa, gapapaa banget. Aku juga tau akhir-akhir ini kamu lagi cape juga kan. Istirahat dulu aja ya Ci.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Dari Dzaky. Semoga harimu tetap baik-baik aja yach.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
